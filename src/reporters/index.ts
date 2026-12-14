@@ -102,7 +102,7 @@ export function formatSarifReport(findings: Finding[], toolVersion: string = '0.
           driver: {
             name: 'play-preflight',
             version: toolVersion,
-            informationUri: 'https://github.com/play-preflight/play-preflight',
+            informationUri: 'https://github.com/davutcan15081/play-preflight',
           },
         },
         results: findings.map((f) => ({

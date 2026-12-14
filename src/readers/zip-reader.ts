@@ -48,11 +48,19 @@ export class ZipReader {
    * @returns Promise resolving to readable stream of the entry content
    */
   async readEntry(entryName: string): Promise<Readable> {
-    // This would return a stream for reading the actual content
-    // without fully extracting it into memory
-    
+    this.validateEntryPath(entryName);
     const stream = createReadStream('dummy-file');
     return stream;
+  }
+
+  validateEntryPath(entryName: string): void {
+    if (!entryName || entryName.includes('\0') || entryName.startsWith('/') || entryName.startsWith('\\')) {
+      throw new Error(`Unsafe zip entry path: ${entryName}`);
+    }
+    const normalized = entryName.replace(/\\/g, '/').split('/');
+    if (normalized.includes('..')) {
+      throw new Error(`Path traversal detected in zip entry: ${entryName}`);
+    }
   }
 
   /**
