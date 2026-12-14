@@ -10,6 +10,7 @@ import { inspectProject, findArtifactInProject } from '../inspectors';
 import { loadConfig, applyIgnores } from '../core/config';
 import { formatReport, computeExitCode, ReportFormat } from '../reporters';
 import { Lang, t } from '../i18n';
+import { loadChecklistState } from '../core/checklist';
 import { DoctorCommand } from './doctor';
 
 const program = new Command();
@@ -87,17 +88,42 @@ program
   .description('Show manual checklist items')
   .option('--project <dir>', 'Path to project folder')
   .action((options) => {
-    console.log('Showing checklist');
-    console.log('Options:', options);
+    const items = loadChecklistState(options.project || '.');
+    console.log('Manual Play Console Checklist:');
+    for (const item of items) {
+      console.log(`  [${item.checked ? 'x' : ' '}] ${item.id} (${item.category}): ${item.text}`);
+    }
   });
 
-program
-  .command('rules')
-  .description('Manage rules')
+const rulesCmd = program.command('rules').description('Manage rules');
+
+rulesCmd
   .command('list')
   .description('List all rules')
   .action(() => {
-    console.log('Listing rules...');
+    const engine = new RuleEngine();
+    registerAllRules(engine);
+    for (const r of engine.getRules()) {
+      console.log(`${r.id.padEnd(28)} [${r.severity.toUpperCase()}] ${r.title}`);
+    }
+  });
+
+rulesCmd
+  .command('explain <id>')
+  .description('Explain a specific rule')
+  .action((id: string) => {
+    const engine = new RuleEngine();
+    registerAllRules(engine);
+    const rule = engine.getRules().find((r) => r.id.toLowerCase() === id.toLowerCase());
+    if (!rule) {
+      console.error(`Rule not found: ${id}`);
+      process.exit(1);
+    }
+    console.log(`${rule.id}: ${rule.title}`);
+    console.log(`Severity: ${rule.severity}`);
+    console.log(`Source: ${rule.source.title} (${rule.source.url})`);
+    console.log(`Verified on: ${rule.source.verifiedOn}`);
+    if (rule.fix) console.log(`Fix: ${rule.fix}`);
   });
 
 program
@@ -112,7 +138,16 @@ program
   .command('init')
   .description('Initialize configuration')
   .action(() => {
-    console.log('Initializing configuration...');
+    const target = '.play-preflight.json';
+    if (fs.existsSync(target)) {
+      console.log(`${target} already exists.`);
+      return;
+    }
+    fs.writeFileSync(
+      target,
+      JSON.stringify({ mode: 'new-app', formFactor: 'mobile', lang: 'en', strict: false, ignores: [] }, null, 2)
+    );
+    console.log(`Created ${target}`);
   });
 
 program.parse(process.argv);

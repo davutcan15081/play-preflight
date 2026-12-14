@@ -1,6 +1,6 @@
 {
   "name": "@davutcan15081/play-preflight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Command-line tool that inspects Android artifacts (.aab or .apk) and reports on Google Play's technical requirements",
   "main": "dist/index.js",
   "bin": {
