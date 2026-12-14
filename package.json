@@ -1,0 +1,41 @@
+{
+  "name": "play-preflight",
+  "version": "0.1.0",
+  "description": "Command-line tool that inspects Android artifacts (.aab or .apk) and reports on Google Play's technical requirements",
+  "main": "dist/index.js",
+  "bin": {
+    "play-preflight": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write src/**/*.ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "android",
+    "play-store",
+    "preflight",
+    "aab",
+    "apk",
+    "cli"
+  ],
+  "author": "AI Coding Agent",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "eslint": "^8.57.0",
+    "prettier": "^3.4.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "commander": "^12.1.0"
+  }
+}
