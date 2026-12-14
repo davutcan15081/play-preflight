@@ -55,7 +55,7 @@ export function formatTextReport(findings: Finding[], lang: Lang = 'en'): string
   return lines.join('\n');
 }
 
-export function formatJsonReport(findings: Finding[], toolVersion: string = '0.1.0'): string {
+export function formatJsonReport(findings: Finding[], toolVersion: string = '0.1.1'): string {
   return JSON.stringify(
     {
       format: 1,
@@ -92,7 +92,7 @@ export function formatMarkdownReport(findings: Finding[], lang: Lang = 'en'): st
   return lines.join('\n');
 }
 
-export function formatSarifReport(findings: Finding[], toolVersion: string = '0.1.0'): string {
+export function formatSarifReport(findings: Finding[], toolVersion: string = '0.1.1'): string {
   const sarif = {
     $schema: 'https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json',
     version: '2.1.0',
