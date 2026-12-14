@@ -1,50 +1,55 @@
 # play-preflight
 
-A command-line tool that inspects Android artifacts (.aab or .apk) and reports on Google Play's technical requirements.
-
-## Overview
-
-play-preflight is an open-source, MIT-licensed command-line tool designed to help indie developers and small teams ensure their Android apps meet Google Play's technical requirements before upload. It analyzes built Android artifacts and optionally project folders (Flutter, Capacitor, Unity, native Android) to identify potential issues that could break or put at risk Google Play's requirements.
-
-## Features
-
-- Analyzes Android App Bundles (.aab) and APK files
-- Inspects manifest, native libraries, signing, permissions, SDK levels, and secret hygiene
-- Supports Flutter, Capacitor, Unity, and native Android project inspection
-- Generates reports in text, JSON, Markdown, and SARIF formats
-- Offline by default - no telemetry or uploads
-- Deterministic output with stable finding IDs for CI integration
+Inspect your built Android artifact (`.aab` or `.apk`) and project folder against Google Play's technical requirements before upload. One command, one report, offline by default, with every finding linked to its official source.
 
 ## Quick Start
 
 ```bash
-# Install globally
-npm install -g play-preflight
+# Auto-detect .aab / .apk in the current project
+npx play-preflight check
 
-# Or use npx
-npx play-preflight check app.aab
+# Or specify an artifact and language (en | tr)
+npx play-preflight check ./build/app/outputs/bundle/release/app-release.aab --project . --lang tr
 
-# Analyze with project folder
-npx play-preflight check app.aab --project ./my-project
-
-# Generate JSON report
-npx play-preflight check app.aab --format json > report.json
+# Check tool & registered rules
+npx play-preflight doctor
 ```
 
 ## Supported Frameworks
 
-- Flutter
-- Capacitor
-- Unity (C#)
-- Native Android
+- **Flutter** (`pubspec.yaml`, `build/app/outputs/...`)
+- **Capacitor / Ionic** (`capacitor.config.*`)
+- **Unity** (`ProjectSettings/`)
+- **Native Android** (`build.gradle`, `build.gradle.kts`)
 
-## Documentation
+## Output Formats
 
-- [Installation](docs/INSTALLATION.md)
-- [Usage Guide](docs/USAGE.md)
-- [Rules Reference](docs/RULES.md)
-- [Contributing](CONTRIBUTING.md)
+- `--format text` (default, color & `NO_COLOR` aware)
+- `--format json` (versioned schema `format: 1`)
+- `--format markdown` (for PR comments)
+- `--format sarif` (SARIF 2.1.0 for GitHub Code Scanning)
+
+## What It Cannot Check
+
+- Google Play Console account status, identity/payments verification, or 12-tester / 14-day closed testing progress (tracked as manual checklist items via `play-preflight checklist`).
+- Store listing metadata, screenshots, or runtime/device-only crashes.
+- Automated Play Console uploads (read-only & offline by default).
+
+## GitHub Action
+
+```yaml
+- name: Run play-preflight
+  uses: davutcan15081/play-preflight@main
+  with:
+    artifact-path: build/app/outputs/bundle/release/app-release.aab
+    mode: new-app
+    strict: 'true'
+```
+
+## Disclaimer
+
+Results do not guarantee Google Play approval. `play-preflight` is an independent open-source tool and is not affiliated with Google.
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+MIT

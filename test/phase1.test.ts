@@ -3,6 +3,7 @@ import { RuleEngine } from '../src/core/rule-engine';
 import { ManifestReader } from '../src/readers/manifest-reader';
 import { ElfReader } from '../src/readers/elf-reader';
 import { SignatureReader } from '../src/readers/signature-reader';
+import { BinaryXMLParser } from '../src/readers/binary-xml-parser';
 
 describe('Phase 1 Implementation', () => {
   it('should have all core components available', () => {
@@ -26,5 +27,11 @@ describe('Phase 1 Implementation', () => {
     expect(manifestReader).toBeDefined();
     expect(elfReader).toBeDefined();
     expect(signatureReader).toBeDefined();
+  });
+
+  it('should include binary XML parser functionality', () => {
+    // Test that we can import the binary XML parser
+    const parser = new BinaryXMLParser();
+    expect(parser).toBeDefined();
   });
 });

@@ -6,6 +6,20 @@
   "bin": {
     "play-preflight": "dist/index.js"
   },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "action.yml"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davutcan15081/play-preflight.git"
+  },
+  "homepage": "https://github.com/davutcan15081/play-preflight#readme",
+  "bugs": {
+    "url": "https://github.com/davutcan15081/play-preflight/issues"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

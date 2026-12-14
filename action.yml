@@ -1,0 +1,29 @@
+name: 'play-preflight'
+description: 'Inspect Android .aab/.apk artifacts against Google Play technical requirements before upload.'
+inputs:
+  artifact-path:
+    description: 'Path to the .aab or .apk artifact'
+    required: true
+  mode:
+    description: 'Release mode (new-app or update)'
+    required: false
+    default: 'new-app'
+  strict:
+    description: 'Fail on warnings'
+    required: false
+    default: 'false'
+  format:
+    description: 'Output format (text, json, markdown, sarif)'
+    required: false
+    default: 'text'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run play-preflight
+      shell: bash
+      run: |
+        ARGS="check ${{ inputs.artifact-path }} --mode ${{ inputs.mode }} --format ${{ inputs.format }}"
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS="$ARGS --strict"
+        fi
+        npx play-preflight $ARGS

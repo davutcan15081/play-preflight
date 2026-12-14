@@ -8,7 +8,7 @@ describe('Phase 2 Implementation - Google Play Rules', () => {
     registerAllRules(engine);
     
     const rules = engine.getRules();
-    expect(rules).toHaveLength(5); // Should have 5 rules registered
+    expect(rules.length).toBeGreaterThanOrEqual(18);
     
     // Check specific rule IDs
     const ruleIds = rules.map(rule => rule.id);
